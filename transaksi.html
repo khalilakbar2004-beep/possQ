@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transaksi Penjualan Prangko</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 200px;
+      background-color: #f06c00;
+      color: white;
+      height: 100vh;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .sidebar h2 {
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+
+    .sidebar a {
+      color: white;
+      display: block;
+      margin: 10px 0;
+      text-decoration: none;
+    }
+
+    /* Main content */
+    .main {
+      flex: 1;
+      padding: 20px;
+      background-color: #f4f4f4;
+    }
+
+    .header {
+      background: linear-gradient(90deg, #ffb200, #ff7f00);
+      color: white;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .form-transaksi {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .form-transaksi input {
+      padding: 5px;
+      margin-right: 5px;
+      width: 150px;
+    }
+
+    .form-transaksi button {
+      padding: 5px 10px;
+      background-color: #ff7f00;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .form-transaksi button:hover {
+      background-color: #ff6b00;
+    }
+
+    .tabel-transaksi {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 10px;
+      border: 1px solid #ddd;
+      text-align: center;
+    }
+
+    th {
+      background-color: #ffb200;
+      color: black;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sidebar">
+    <h2>📮 Filateli Pos</h2>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="data-prangko.html">Data Prangko</a>
+    <a href="transaksi.html">Transaksi</a>
+    <a href="laporan.html">Laporan</a>
+    <a href="logout.html">Logout</a>
+  </div>
+
+  <div class="main">
+    <div class="header">
+      <h1>Transaksi Penjualan Prangko</h1>
+    </div>
+
+    <div class="form-transaksi">
+      <h3>Form Transaksi</h3>
+      <input type="text" id="nama" placeholder="Nama Prangko">
+      <input type="number" id="harga" placeholder="Harga">
+      <input type="number" id="jumlah" placeholder="Jumlah">
+      <input type="number" id="total" placeholder="Total" readonly>
+      <button id="simpan">Simpan Transaksi</button>
+    </div>
+
+    <div class="tabel-transaksi">
+      <h3>Daftar Transaksi</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Nama</th>
+            <th>Harga</th>
+            <th>Jumlah</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody id="daftar-transaksi">
+          <!-- Data transaksi akan muncul di sini -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const namaInput = document.getElementById('nama');
+    const hargaInput = document.getElementById('harga');
+    const jumlahInput = document.getElementById('jumlah');
+    const totalInput = document.getElementById('total');
+    const simpanBtn = document.getElementById('simpan');
+    const daftarTransaksi = document.getElementById('daftar-transaksi');
+
+    // Hitung total otomatis
+    function hitungTotal() {
+      const harga = parseFloat(hargaInput.value) || 0;
+      const jumlah = parseInt(jumlahInput.value) || 0;
+      totalInput.value = harga * jumlah;
+    }
+
+    hargaInput.addEventListener('input', hitungTotal);
+    jumlahInput.addEventListener('input', hitungTotal);
+
+    // Simpan transaksi ke tabel
+    simpanBtn.addEventListener('click', () => {
+      const nama = namaInput.value.trim();
+      const harga = hargaInput.value.trim();
+      const jumlah = jumlahInput.value.trim();
+      const total = totalInput.value.trim();
+
+      if (!nama || !harga || !jumlah) {
+        alert("Semua kolom harus diisi!");
+        return;
+      }
+
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>${nama}</td>
+        <td>${harga}</td>
+        <td>${jumlah}</td>
+        <td>${total}</td>
+      `;
+      daftarTransaksi.appendChild(row);
+
+      // Reset form
+      namaInput.value = '';
+      hargaInput.value = '';
+      jumlahInput.value = '';
+      totalInput.value = '';
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Data Prangko</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <div class="sidebar">
+        <h2>📮 Filateli Pos</h2>
+        <ul>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="data-prangko.html">Data Prangko</a></li>
+            <li><a href="transaksi.html">Transaksi</a></li>
+            <li><a href="laporan.html">Laporan</a></li>
+            <li><a href="login.html">Logout</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <h1>Data Koleksi Prangko</h1>
+        </div>
+
+        <!-- Form Tambah Prangko -->
+        <div class="card form-card">
+            <h3>Tambah Prangko</h3>
+            <input type="text" id="nama" placeholder="Nama Prangko">
+            <input type="text" id="tahun" placeholder="Tahun Terbit">
+            <input type="text" id="negara" placeholder="Negara">
+            <button onclick="tambahPrangko()">Tambah</button>
+        </div>
+
+        <!-- Tabel Data Prangko -->
+        <div class="card">
+            <table>
+                <thead>
+                    <tr><th>Nama</th><th>Tahun</th><th>Negara</th><th>Aksi</th></tr>
+                </thead>
+                <tbody id="tabel-prangko">
+                    <tr>
+                        <td>Prangko Kemerdekaan</td>
+                        <td>1945</td>
+                        <td>Indonesia</td>
+                        <td><button class="hapus-btn" onclick="hapusBaris(this)">Hapus</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+// Fungsi tambah prangko
+function tambahPrangko() {
+    const nama = document.getElementById("nama").value.trim();
+    const tahun = document.getElementById("tahun").value.trim();
+    const negara = document.getElementById("negara").value.trim();
+
+    if (!nama || !tahun || !negara) {
+        alert("Semua field harus diisi!");
+        return;
+    }
+
+    const tbody = document.getElementById("tabel-prangko");
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+        <td>${nama}</td>
+        <td>${tahun}</td>
+        <td>${negara}</td>
+        <td><button class="hapus-btn" onclick="hapusBaris(this)">Hapus</button></td>
+    `;
+
+    tbody.appendChild(row);
+
+    // Reset input
+    document.getElementById("nama").value = "";
+    document.getElementById("tahun").value = "";
+    document.getElementById("negara").value = "";
+}
+
+// Fungsi hapus baris
+function hapusBaris(button) {
+    const row = button.parentElement.parentElement;
+    row.remove();
+}
+</script>
+</body>
+</html>
